@@ -9,6 +9,9 @@
     "test": "ng test"
   },
   "private": true,
+  "engines": {
+    "node": "26.x"
+  },
   "dependencies": {
     "@angular/animations": "^18.2.8",
     "@angular/common": "^18.2.8",
