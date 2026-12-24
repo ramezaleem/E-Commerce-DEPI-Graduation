@@ -1,104 +1,28 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
-
-export interface OrderItem {
-  id: number;
-  name: string;
-  price: number;
-  image: string;
-  quantity: number;
-}
-
-export interface Order {
-  id: string;
-  date: string;
-  items: OrderItem[];
-  total: number;
-  status: 'Processing' | 'Delivered' | 'Cancelled' | 'Returned';
-}
-
-@Injectable({
-  providedIn: 'root'
-})
+import { ApiService } from './api.service';
+export interface OrderItem { id: string; name: string; price: number; image: string; quantity: number; }
+export interface Order { id: string; date: string; items: OrderItem[]; total: number; status: string; }
+interface OrderSummary { orderId: string; createdAtUtc: string; total: number; status: string; }
+interface OrderPage { items: OrderSummary[]; }
+interface OrderDetails extends OrderSummary { items: { productId: string; productName: string; unitPrice: number; quantity: number }[]; }
+@Injectable({ providedIn: 'root' })
 export class OrderService {
-  private orders = new BehaviorSubject<Order[]>(this.loadOrders());
-  orders$ = this.orders.asObservable();
-
-  constructor() {}
-
-  private loadOrders(): Order[] {
-    if (typeof localStorage !== 'undefined') {
-      const stored = localStorage.getItem('userOrders');
-      if (stored) return JSON.parse(stored);
-      
-      // Initial placeholder data
-      return [
-        {
-          id: '12345',
-          date: '2026-04-15',
-          total: 150,
-          status: 'Delivered',
-          items: [
-            { id: 1, name: 'Havit HV-G92 Gamepad', price: 120, image: 'assets/images/products/g92.png', quantity: 1 },
-            { id: 2, name: 'AK-900 Wired Keyboard', price: 30, image: 'assets/images/products/ak900.png', quantity: 1 }
-          ]
-        },
-        {
-          id: '12346',
-          date: '2026-05-01',
-          total: 85,
-          status: 'Processing',
-          items: [
-            { id: 3, name: 'IPS LCD Gaming Monitor', price: 85, image: 'assets/images/products/monitor.png', quantity: 1 }
-          ]
-        }
-      ];
-    }
-    return [];
+  private readonly orders = new BehaviorSubject<Order[]>([]);
+  readonly orders$ = this.orders.asObservable();
+  constructor(private api: ApiService) { this.refresh(); }
+  refresh(): void {
+    if (!localStorage.getItem('accessToken')) return;
+    this.api.get<OrderPage>('/orders', { page: 1, pageSize: 100 }).subscribe({ next: page => {
+      const summaries = page.items;
+      if (!summaries.length) { this.orders.next([]); return; }
+      Promise.all(summaries.map(s => new Promise<Order>(resolve => this.api.get<OrderDetails>(`/orders/${s.orderId}`).subscribe({
+        next: d => resolve({ id: d.orderId, date: d.createdAtUtc, total: d.total, status: d.status, items: d.items.map(i => ({ id: i.productId, name: i.productName, price: i.unitPrice, quantity: i.quantity, image: 'assets/images/hero.jpg' })) }),
+        error: () => resolve({ id: s.orderId, date: s.createdAtUtc, total: s.total, status: s.status, items: [] })
+      })))).then(result => this.orders.next(result));
+    }, error: e => console.error('Could not load orders', e) });
   }
-
-  private saveOrders(orders: Order[]) {
-    if (typeof localStorage !== 'undefined') {
-      localStorage.setItem('userOrders', JSON.stringify(orders));
-      this.orders.next(orders);
-    }
-  }
-
-  getOrders() {
-    return this.orders.value;
-  }
-
-  cancelOrder(id: string) {
-    const orders = this.getOrders().map(order => 
-      order.id === id ? { ...order, status: 'Cancelled' as const } : order
-    );
-    this.saveOrders(orders);
-  }
-
-  returnOrder(id: string) {
-    const orders = this.getOrders().map(order => 
-      order.id === id ? { ...order, status: 'Returned' as const } : order
-    );
-    this.saveOrders(orders);
-  }
-
-  placeOrder(items: any[], total: number): Order {
-    const newOrder: Order = {
-      id: Math.random().toString(36).substr(2, 9).toUpperCase(),
-      date: new Date().toISOString().split('T')[0],
-      items: items.map(i => ({
-        id: i.item.id,
-        name: i.item.name,
-        price: i.item.price,
-        image: i.item.image,
-        quantity: i.quantity
-      })),
-      total: total,
-      status: 'Processing'
-    };
-    
-    const orders = [newOrder, ...this.getOrders()];
-    this.saveOrders(orders);
-    return newOrder;
-  }
+  getOrders(): Order[] { return this.orders.value; }
+  cancelOrder(id: string): void { this.api.post(`/orders/${id}/cancel`, {}).subscribe({ next: () => this.refresh(), error: e => console.error('Could not cancel order', e) }); }
+  returnOrder(_id: string): void { console.error('Select order items and a return reason to submit a return request.'); }
 }

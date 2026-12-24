@@ -39,11 +39,12 @@ export class AllProductsComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.allProducts = this.prdServ.allProducts;
+    this.prdServ.products$.subscribe(products => { this.allProducts = products; this.filterProducts(); });
+    this.prdServ.loadProducts();
     
     this.route.queryParams.subscribe(params => {
       this.searchQuery = params['q'] || '';
-      this.filterProducts();
+      this.prdServ.loadProducts(this.searchQuery);
     });
 
     this.startCountdown();
@@ -52,10 +53,7 @@ export class AllProductsComponent implements OnInit, OnDestroy {
   filterProducts(): void {
     if (this.searchQuery) {
       const query = this.searchQuery.toLowerCase();
-      this.filteredProducts = this.allProducts.filter(p => 
-        p.name.toLowerCase().includes(query) ||
-        (p.description && p.description.toLowerCase().includes(query))
-      );
+      this.filteredProducts = this.allProducts.filter(p => p.name.toLowerCase().includes(query));
     } else {
       this.filteredProducts = [...this.allProducts];
     }

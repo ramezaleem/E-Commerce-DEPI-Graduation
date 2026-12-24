@@ -1,4 +1,4 @@
-import { Component, HostListener } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { AllProductsService } from '../../services/all-products.service';
 
 @Component({
@@ -6,9 +6,10 @@ import { AllProductsService } from '../../services/all-products.service';
   templateUrl: './electronics.component.html',
   styleUrl: './electronics.component.scss',
 })
-export class ElectronicsComponent {
+export class ElectronicsComponent implements OnInit {
   constructor(private prdServ: AllProductsService) {}
-  allProducts = this.prdServ.getproducts('Electronics');
+  allProducts: any[] = [];
+  ngOnInit(): void { this.prdServ.products$.subscribe(items => this.allProducts = items.filter(p => p.category?.toLowerCase().includes('electronic'))); this.prdServ.loadProducts(); }
   showButton = false;
   @HostListener('window:scroll', [])
   onWindowScroll() {

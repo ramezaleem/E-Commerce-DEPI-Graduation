@@ -25,5 +25,6 @@
     </div>
   </ng-container >
   <span> totalPrice: {{ totalPrice |currency}}</span>
+  <button class="btn btn-danger ms-3" type="button" [disabled]="!cartproducts.length" (click)="checkout()">Proceed to Checkout</button>
 
 </div>

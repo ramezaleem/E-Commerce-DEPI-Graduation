@@ -1,14 +1,10 @@
-import { inject, INJECTOR } from '@angular/core';
+import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
+import { AuthService } from '../services/auth.service';
 
 export const authGuard: CanActivateFn = (route, state) => {
-  if(localStorage.getItem('isloggedin')=== "true"){
-  return true
- }
- else{
-   inject(Router).navigate(["/auth/SignUp"])
-   return false;
- }
+  if (inject(AuthService).isLoggedIn()) return true;
+  return inject(Router).createUrlTree(['/auth/login'], { queryParams: { returnUrl: state.url } });
 
 
 

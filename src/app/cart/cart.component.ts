@@ -1,6 +1,11 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CartService } from '../cart-service.service';
 import { Subscription } from 'rxjs';
+import { ApiService } from '../services/api.service';
+import { ProfileService } from '../services/profile.service';
+import { OrderService } from '../services/order.service';
+import Swal from 'sweetalert2';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-cart',
@@ -12,7 +17,7 @@ export class CartComponent implements OnInit, OnDestroy {
   totalPrice: number = 0;
   private cartSubscription: Subscription | undefined;
 
-  constructor(private cartService: CartService) {}
+  constructor(private cartService: CartService, private api: ApiService, private profile: ProfileService, private orders: OrderService, private router: Router) {}
 
   ngOnInit(): void {
     this.cartSubscription = this.cartService.cartItems$.subscribe(items => {
@@ -33,6 +38,15 @@ export class CartComponent implements OnInit, OnDestroy {
   delete(index: number) {
     const product = this.cartproducts[index];
     this.cartService.removeItem(product.item.id, product.item.category);
+  }
+
+  checkout(): void {
+    const address = this.profile.getProfile().addresses?.[0];
+    if (!address) { Swal.fire('Shipping address required', 'Add a shipping address in your account before checkout.', 'info'); this.router.navigate(['/account'], { queryParams: { tab: 'addresses' } }); return; }
+    this.api.post('/checkout/orders', { shippingAddressId: address.id, savedPaymentMethodId: null, couponCode: null }).subscribe({
+      next: () => { this.cartService.refresh(); this.orders.refresh(); Swal.fire('Order placed', 'Your order was submitted successfully.', 'success'); this.router.navigate(['/account'], { queryParams: { tab: 'orders' } }); },
+      error: e => Swal.fire('Checkout failed', e.error?.detail || e.error?.title || 'Please check your cart and shipping address.', 'error')
+    });
   }
 
   ngOnDestroy(): void {

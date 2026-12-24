@@ -42,6 +42,8 @@ import { ProductDetailesComponent } from './product-detailes/product-detailes.co
 import { CartComponent } from './cart/cart.component';
 import { WishlistComponent } from './wishlist/wishlist.component';
 import { AccountComponent } from './components/account/account.component';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { authInterceptor } from './services/auth.interceptor';
 
 @NgModule({
   declarations: [
@@ -86,7 +88,7 @@ import { AccountComponent } from './components/account/account.component';
     CarouselModule,
     FormsModule,
   ],
-  providers: [],
+  providers: [provideHttpClient(withInterceptors([authInterceptor]))],
   bootstrap: [AppComponent],
 })
 export class AppModule {}

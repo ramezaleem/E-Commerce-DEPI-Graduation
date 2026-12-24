@@ -6,7 +6,7 @@
     <div class=" col-lg-4 col-md-6   m-auto lh-lg">
       <h2 class="">Create an account</h2>
       <p class="">Enter your details below</p>
-      <form action="" #form="ngForm" class="form-group" (ngSubmit)="submit()">
+      <form #form="ngForm" class="form-group" (ngSubmit)="submit(form)">
         <div class="mt-5">
           <input type="text" name="firstName" id="firstName" class="form-control" [class.is-invalid]="name.errors"
             [class.is-valid]="!name.errors" #name="ngModel" placeholder="Name" required ngModel  [minlength]="3"  >
@@ -46,7 +46,7 @@
           <button type="submit" class="btn btn-danger w-100  mb-4" [disabled]="form.invalid"  > Create Account</button>
           <a href="https://www.gmail.com">
             <button type="submit"
-              class=" btn btn-light  d-flex justify-content-center align-items-center gap-3  w-100 ">
+              class=" btn btn-light  d-flex justify-content-center align-items-center gap-3  w-100 " type="button">
               <img src="assets/images/Icon-Google.png" alt="googleIcon">
               Sign up with Google
             </button>

@@ -1,6 +1,11 @@
 import { Component } from '@angular/core';
 import { GuardServService } from '../../../../../services/guard-serv.service';
-import { Route, Router } from '@angular/router';
+import { Router } from '@angular/router';
+import { NgForm } from '@angular/forms';
+import { AuthService } from '../../../../../services/auth.service';
+import Swal from 'sweetalert2';
+import { CartService } from '../../../../../cart-service.service';
+import { WishlistService } from '../../../../../wishlist.service';
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
@@ -8,13 +13,14 @@ import { Route, Router } from '@angular/router';
 })
 export class LoginComponent {
 constructor(private guardServ:GuardServService,
-  private router :Router
+  private router :Router, private auth: AuthService, private cart: CartService, private wishlist: WishlistService
 ){}
-submit(){
-  this.guardServ.isloggedin=true;
-  this.router.navigate(['/home']);
- localStorage.setItem('isloggedin' , 'true');
-
+submit(form: NgForm){
+  if (form.invalid) return;
+  this.auth.login(form.value.email, form.value.password).subscribe({
+    next: () => { this.guardServ.isloggedin = true; this.cart.refresh(); this.wishlist.refresh(); this.router.navigate(['/home']); },
+    error: err => Swal.fire('Login failed', err.error?.detail || err.error?.title || 'Check your email and password.', 'error')
+  });
 }
   password: string = '';
   showPassword: boolean = false;

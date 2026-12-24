@@ -46,25 +46,25 @@
     <!-- col-4 -->
 
     <div class="col-lg-8 col-md-12 col-sm-12">
-      <div class="send border p-3 d-flex flex-column justify-content-between">
+      <form class="send border p-3 d-flex flex-column justify-content-between" (ngSubmit)="submit()">
         <div class="line_one d-flex gap-2 inputs">
-          <input class="form-control" type="text" placeholder="Your Name *" aria-label="default input example" />
-          <input class="form-control" type="text" placeholder="Your Email *" aria-label="default input example" />
-          <input class="form-control" type="text" placeholder="Your phone *" aria-label="default input example" />
+          <input class="form-control" name="name" [(ngModel)]="contact.name" required type="text" placeholder="Your Name *" />
+          <input class="form-control" name="email" [(ngModel)]="contact.email" required type="email" placeholder="Your Email *" />
+          <input class="form-control" name="subject" [(ngModel)]="contact.subject" required type="text" placeholder="Subject *" />
         </div>
         <!-- line_one -->
         <br />
         <div class="line_two">
-          <input class="form-control" type="text" placeholder="Your Message" aria-label="default input example" />
+          <textarea class="form-control" name="message" [(ngModel)]="contact.message" required placeholder="Your Message"></textarea>
           <br />
         </div>
         <!-- line_two -->
         <div class="line_three ml-auto">
-          <button type="button" class="btn btn-send">Send Message</button>
+          <button type="submit" class="btn btn-send">Send Message</button>
         </div>
         <!-- line_three -->
         <br />
-      </div>
+      </form>
       <!-- send -->
     </div>
     <!-- col-8 -->

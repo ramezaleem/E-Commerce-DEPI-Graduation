@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import { NgForm } from '@angular/forms';
-import { Route, Router } from '@angular/router';
+import { Router } from '@angular/router';
+import { AuthService } from '../../../../../services/auth.service';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-sign-up',
@@ -9,7 +11,7 @@ import { Route, Router } from '@angular/router';
 })
 export class SignUpComponent {
 
-  constructor(private router : Router){}
+  constructor(private router : Router, private auth: AuthService){}
   register(form:NgForm){
     console.log(form);
   }
@@ -18,8 +20,13 @@ export class SignUpComponent {
   togglePasswordVisibility(){
     this.showPassword = !this.showPassword
   }
-  submit(){
-    this.router.navigate(['/auth/login']);
+  submit(form?: NgForm){
+    const data = form?.value;
+    if (!data) return;
+    this.auth.register(data.email, data.password, data.password).subscribe({
+      next: () => { Swal.fire('Account created', 'Check your email to verify your account, then sign in.', 'success'); this.router.navigate(['/auth/login']); },
+      error: err => Swal.fire('Registration failed', err.error?.detail || err.error?.title || 'Please review the entered information.', 'error')
+    });
   }
   // name:string = '';
   // email: string = '';

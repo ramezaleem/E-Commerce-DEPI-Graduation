@@ -66,18 +66,12 @@
           <div class="row mb-4">
             <div class="col-md-6 mb-3 mb-md-0">
               <label class="form-label">Email</label>
-              <input type="email" class="form-control bg-light border-0 py-2" [(ngModel)]="userProfile.email" name="email">
+              <input type="email" class="form-control bg-light border-0 py-2" [(ngModel)]="userProfile.email" name="email" readonly>
             </div>
             <div class="col-md-6">
               <label class="form-label">Address</label>
-              <input type="text" class="form-control bg-light border-0 py-2" [(ngModel)]="userProfile.address" name="address">
+              <input type="text" class="form-control bg-light border-0 py-2" [(ngModel)]="userProfile.address" name="address" readonly>
             </div>
-          </div>
-          <div class="password-section mt-5">
-            <h5 class="fw-bold mb-4">Password Changes</h5>
-            <div class="mb-3"><input type="password" class="form-control bg-light border-0 py-2" placeholder="Current Password" [(ngModel)]="userProfile.currentPassword" name="currentPassword"></div>
-            <div class="mb-3"><input type="password" class="form-control bg-light border-0 py-2" placeholder="New Password" [(ngModel)]="userProfile.newPassword" name="newPassword"></div>
-            <div class="mb-4"><input type="password" class="form-control bg-light border-0 py-2" placeholder="Confirm New Password" [(ngModel)]="userProfile.confirmPassword" name="confirmPassword"></div>
           </div>
           <div class="d-flex justify-content-end gap-3 mt-5">
             <button type="button" class="btn btn-link text-dark text-decoration-none" (click)="cancel()">Cancel</button>
@@ -115,6 +109,9 @@
               <label class="form-label">Phone Number</label>
               <input type="text" class="form-control" [(ngModel)]="newAddress.phone" placeholder="+20123456789">
             </div>
+            <div class="col-md-6"><label class="form-label">Recipient Name</label><input type="text" class="form-control" [(ngModel)]="newAddress.recipientName" placeholder="Full name"></div>
+            <div class="col-md-6"><label class="form-label">City</label><input type="text" class="form-control" [(ngModel)]="newAddress.city" required></div>
+            <div class="col-md-6"><label class="form-label">Postal Code</label><input type="text" class="form-control" [(ngModel)]="newAddress.postalCode" required></div>
             <div class="col-12 d-flex justify-content-end mt-3 gap-3">
               <button class="btn btn-link text-dark text-decoration-none" (click)="cancel()">Cancel</button>
               <button class="btn btn-danger" (click)="saveAddress()">{{isAddressEdit ? 'Update Address' : 'Save Address'}}</button>
@@ -133,6 +130,7 @@
                 </div>
               </div>
               <p class="mb-1 small">{{addr.address}}</p>
+              <p class="mb-1 small">{{addr.city}} {{addr.postalCode}}</p>
               <p class="mb-0 small text-secondary">{{addr.phone}}</p>
             </div>
           </div>
@@ -146,35 +144,7 @@
       <div *ngIf="activeTab === 'payments'" class="profile-card shadow-sm border p-4 p-md-5 rounded">
         <div class="d-flex justify-content-between align-items-center mb-5">
           <h4 class="text-danger fw-bold m-0">Payment Options</h4>
-          <button class="btn btn-outline-danger btn-sm" (click)="openPaymentForm()">
-            Add New Card
-          </button>
-        </div>
-
-        <!-- Add/Edit Payment Form -->
-        <div *ngIf="showPaymentForm" class="bg-light p-4 rounded mb-5 animate-fade-in">
-          <h6 class="fw-bold mb-3">{{isPaymentEdit ? 'Edit Card' : 'New Card'}}</h6>
-          <div class="row g-3">
-            <div class="col-md-6">
-              <label class="form-label">Card Type</label>
-              <select class="form-select" [(ngModel)]="newPayment.type">
-                <option value="Visa">Visa</option>
-                <option value="MasterCard">MasterCard</option>
-              </select>
-            </div>
-            <div class="col-md-6">
-              <label class="form-label">Card Number</label>
-              <input type="text" class="form-control" [(ngModel)]="newPayment.cardNumber" placeholder="**** **** **** 1234">
-            </div>
-            <div class="col-md-4">
-              <label class="form-label">Expiry Date</label>
-              <input type="text" class="form-control" [(ngModel)]="newPayment.expiry" placeholder="MM/YY">
-            </div>
-            <div class="col-12 d-flex justify-content-end mt-3 gap-3">
-              <button class="btn btn-link text-dark text-decoration-none" (click)="cancel()">Cancel</button>
-              <button class="btn btn-danger" (click)="savePayment()">{{isPaymentEdit ? 'Update Card' : 'Save Card'}}</button>
-            </div>
-          </div>
+          <span class="small text-secondary">Cards are added securely through the payment provider during checkout.</span>
         </div>
 
         <div class="row g-4">
@@ -187,7 +157,6 @@
                   {{pay.type}}
                 </span>
                 <div class="actions">
-                  <span class="text-danger cursor-pointer me-2" (click)="openPaymentForm(pay)"><i class="fa-regular fa-pen-to-square"></i></span>
                   <span class="text-secondary cursor-pointer" (click)="deletePayment(pay.id!)"><i class="fa-regular fa-trash-can"></i></span>
                 </div>
               </div>
@@ -281,9 +250,6 @@
             </div>
           </div>
 
-          <div class="d-flex justify-content-end gap-3" *ngIf="selectedOrder.status === 'Delivered'">
-            <button class="btn btn-outline-danger" (click)="returnMyOrder(selectedOrder.id)">Return Items</button>
-          </div>
         </div>
       </div>
 

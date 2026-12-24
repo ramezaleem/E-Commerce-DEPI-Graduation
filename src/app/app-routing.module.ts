@@ -50,8 +50,9 @@ const routes: Routes = [
   { path: 'HealthBeauty', component: HealthBeautyComponent },
   { path: 'detailes/:category/:id/:name/:image/:price/:rating/:numberOfRatings', component: ProductDetailesComponent },
   { path: 'Cart', component: CartComponent },
-  { path: 'wishlist', component: WishlistComponent },
-  { path: 'account', component: AccountComponent },
+  { path: 'wishlist', component: WishlistComponent, canActivate: [authGuard] },
+  { path: 'account', component: AccountComponent, canActivate: [authGuard] },
+  { path: 'product/:slug', component: ProductDetailesComponent },
 
   { path: '**', component: Error404Component },
 ];

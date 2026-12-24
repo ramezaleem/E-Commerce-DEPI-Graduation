@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Output, OnInit } from '@angular/core';
 import { OwlOptions } from 'ngx-owl-carousel-o';
 import { AllProductsService } from '../../../../services/all-products.service';
 
@@ -7,7 +7,7 @@ import { AllProductsService } from '../../../../services/all-products.service';
   templateUrl: './home-best-selling.component.html',
   styleUrl: './home-best-selling.component.scss',
 })
-export class HomeBestSellingComponent {
+export class HomeBestSellingComponent implements OnInit {
   @Output() navigateCarousel: EventEmitter<string> = new EventEmitter();
 
   customOptions: OwlOptions = {
@@ -40,5 +40,6 @@ export class HomeBestSellingComponent {
   };
 
   constructor(private productsServ: AllProductsService) {}
-  products = this.productsServ.getproducts('all');
+  products: any[] = [];
+  ngOnInit(): void { this.productsServ.products$.subscribe(items => this.products = items.slice(0, 12)); this.productsServ.loadProducts(); }
 }

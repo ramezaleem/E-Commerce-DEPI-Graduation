@@ -24,7 +24,7 @@ export class AccountComponent implements OnInit {
   successMessage: string = '';
 
   // Form properties
-  newAddress = { id: 0, type: 'Home', address: '', phone: '' };
+  newAddress = { id: 0, type: 'Home', address: '', phone: '', city: '', postalCode: '', recipientName: '' };
   newPayment = { id: 0, type: 'Visa', cardNumber: '', expiry: '' };
   showAddressForm = false;
   showPaymentForm = false;
@@ -84,7 +84,7 @@ export class AccountComponent implements OnInit {
     this.showPaymentForm = false;
     this.isAddressEdit = false;
     this.isPaymentEdit = false;
-    this.newAddress = { id: 0, type: 'Home', address: '', phone: '' };
+    this.newAddress = { id: 0, type: 'Home', address: '', phone: '', city: '', postalCode: '', recipientName: '' };
     this.newPayment = { id: 0, type: 'Visa', cardNumber: '', expiry: '' };
     this.selectedOrder = null;
   }
@@ -95,14 +95,14 @@ export class AccountComponent implements OnInit {
       this.newAddress = { ...address };
       this.isAddressEdit = true;
     } else {
-      this.newAddress = { id: 0, type: 'Home', address: '', phone: '' };
+      this.newAddress = { id: 0, type: 'Home', address: '', phone: '', city: '', postalCode: '', recipientName: '' };
       this.isAddressEdit = false;
     }
     this.showAddressForm = true;
   }
 
   saveAddress() {
-    if (this.newAddress.address && this.newAddress.phone) {
+    if (this.newAddress.address && this.newAddress.phone && this.newAddress.city && this.newAddress.postalCode) {
       if (this.isAddressEdit) {
         this.profileService.updateAddress(this.newAddress as any);
       } else {
@@ -112,7 +112,7 @@ export class AccountComponent implements OnInit {
         };
         this.profileService.addAddress(address);
       }
-      this.newAddress = { id: 0, type: 'Home', address: '', phone: '' };
+      this.newAddress = { id: 0, type: 'Home', address: '', phone: '', city: '', postalCode: '', recipientName: '' };
       this.showAddressForm = false;
       this.isAddressEdit = false;
       Swal.fire({
@@ -125,7 +125,7 @@ export class AccountComponent implements OnInit {
     }
   }
 
-  deleteAddress(id: number) {
+  deleteAddress(id: string | number) {
     Swal.fire({
       title: 'Are you sure?',
       text: "You won't be able to revert this!",
@@ -178,7 +178,7 @@ export class AccountComponent implements OnInit {
     }
   }
 
-  deletePayment(id: number) {
+  deletePayment(id: string | number) {
     Swal.fire({
       title: 'Are you sure?',
       text: "You won't be able to revert this!",

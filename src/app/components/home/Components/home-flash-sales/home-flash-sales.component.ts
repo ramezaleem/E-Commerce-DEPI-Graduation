@@ -60,7 +60,8 @@ export class HomeFlashSalesComponent implements OnInit, OnDestroy {
   }
 
   getproducts() {
-    this.products = this.newFlashServ.getproducts('Electronics');
+    this.newFlashServ.products$.subscribe(items => this.products = items.filter(p => p.category?.toLowerCase().includes('electronic')));
+    this.newFlashServ.loadProducts();
   }
 
   startCountdown() {

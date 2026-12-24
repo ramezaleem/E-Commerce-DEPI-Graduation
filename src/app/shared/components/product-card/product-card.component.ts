@@ -49,15 +49,6 @@ export class ProductCardComponent implements OnInit {
   }
 
   route() {
-    this.router.navigate([
-      '/detailes/',
-      this.product.category,
-      this.product.id,
-      this.product.name,
-      this.product.image,
-      this.product.price,
-      this.product.rating,
-      this.product.numberOfRatings,
-    ]);
+    this.router.navigate(['/product', this.product.slug || this.product.id]);
   }
 }

@@ -8,7 +8,7 @@
     <div class="col-lg-4 col-md-6   m-auto lh-lg">
       <h2 class="">Log in to Exclusive</h2>
       <p class="">Enter your details below</p>
-      <form action=""  class="form-group"  #form="ngForm" (ngSubmit)="submit()">
+      <form class="form-group" #form="ngForm" (ngSubmit)="submit(form)">
         <div class="mt-5">
           <input type="email" name="email" id="email" class="form-control" [class.is-invalid]="email.errors"
           [class.is-valid]="!email.errors" placeholder="Email or Phone Number" required ngModel #email="ngModel"

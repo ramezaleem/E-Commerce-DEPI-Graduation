@@ -1,55 +1,15 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
-
-@Injectable({
-  providedIn: 'root',
-})
+import { ApiService } from './services/api.service';
+interface ApiWish { productId: string; name: string; slug: string; price: number; }
+@Injectable({ providedIn: 'root' })
 export class WishlistService {
-  private wishlistItems = new BehaviorSubject<any[]>(this.loadWishlist());
-  wishlistItems$ = this.wishlistItems.asObservable();
-
-  constructor() {}
-
-  private loadWishlist(): any[] {
-    if (typeof localStorage !== 'undefined') {
-      const wishlist = localStorage.getItem('wishlist');
-      return wishlist ? JSON.parse(wishlist) : [];
-    }
-    return [];
-  }
-
-  private saveWishlist(items: any[]) {
-    if (typeof localStorage !== 'undefined') {
-      localStorage.setItem('wishlist', JSON.stringify(items));
-      this.wishlistItems.next(items);
-    }
-  }
-
-  getWishlistItems() {
-    return this.wishlistItems.value;
-  }
-
-  toggleWishlist(product: any) {
-    const items = this.getWishlistItems();
-    const index = items.findIndex(
-      (i) => i.id === product.id && i.category === product.category
-    );
-
-    if (index > -1) {
-      items.splice(index, 1); // Remove if exists
-    } else {
-      items.push(product); // Add if doesn't exist
-    }
-    this.saveWishlist(items);
-  }
-
-  isInWishlist(productId: number, category: string): boolean {
-    return this.wishlistItems.value.some(
-      (i) => i.id === productId && i.category === category
-    );
-  }
-
-  getWishlistCount(): number {
-    return this.wishlistItems.value.length;
-  }
+  private readonly subject = new BehaviorSubject<any[]>([]);
+  readonly wishlistItems$ = this.subject.asObservable();
+  constructor(private api: ApiService) { if (localStorage.getItem('accessToken')) this.refresh(); }
+  refresh(): void { this.api.get<ApiWish[]>('/wishlist').subscribe({ next: items => this.subject.next(items.map(i => ({ id: i.productId, slug: i.slug, name: i.name, price: i.price, category: '', image: 'assets/images/hero.jpg' }))), error: error => console.error('Could not load wishlist', error) }); }
+  getWishlistItems(): any[] { return this.subject.value; }
+  toggleWishlist(product: any): void { const exists = this.isInWishlist(product.id, product.category); const request = exists ? this.api.delete<void>(`/wishlist/items/${product.id}`) : this.api.post<void>(`/wishlist/items/${product.id}`, {}); request.subscribe({ next: () => this.refresh(), error: error => console.error('Could not update wishlist', error) }); }
+  isInWishlist(id: string | number, _category: string): boolean { return this.subject.value.some(item => item.id === id); }
+  getWishlistCount(): number { return this.subject.value.length; }
 }

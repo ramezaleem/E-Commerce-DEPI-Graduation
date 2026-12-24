@@ -2,6 +2,7 @@ import { Component, HostListener, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CartService } from '../../../cart-service.service';
 import { WishlistService } from '../../../wishlist.service';
+import { AuthService } from '../../../services/auth.service';
 
 @Component({
   selector: 'app-header',
@@ -20,7 +21,8 @@ export class HeaderComponent implements OnInit {
   constructor(
     private router: Router,
     private cartService: CartService,
-    private wishlistService: WishlistService
+    private wishlistService: WishlistService,
+    private auth: AuthService
   ) {}
 
   ngOnInit(): void {
@@ -48,7 +50,7 @@ export class HeaderComponent implements OnInit {
   }
 
   logout() {
-    localStorage.removeItem('isloggedin');
-    this.router.navigate(['/auth/SignUp']);
+    this.auth.logout();
+    this.router.navigate(['/auth/login']);
   }
 }
