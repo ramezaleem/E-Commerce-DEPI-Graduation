@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { CartService } from '../../../cart-service.service';
 import { WishlistService } from '../../../wishlist.service';
 import { AuthService } from '../../../services/auth.service';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-header',
@@ -27,6 +28,7 @@ export class HeaderComponent implements OnInit {
   wishlistCount: number = 0;
   showWishlistBadge: boolean = false;
   isSticky: boolean = false;
+  readonly demoMode = environment.demoMode;
 
   searchQuery: string = '';
 

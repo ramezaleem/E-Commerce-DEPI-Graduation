@@ -1,5 +1,5 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { inject, NgModule } from '@angular/core';
+import { Router, RouterModule, Routes } from '@angular/router';
 import { HomeComponent } from './components/home/home.component';
 import { AboutComponent } from './about/about.component';
 import { LoginComponent } from './modules/auth/auth/components/login/login.component';
@@ -23,6 +23,7 @@ import { ProductDetailesComponent } from './product-detailes/product-detailes.co
 import { CartComponent } from './cart/cart.component';
 import { WishlistComponent } from './wishlist/wishlist.component';
 import { AccountComponent } from './components/account/account.component';
+import { environment } from '../environments/environment';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -36,6 +37,7 @@ const routes: Routes = [
   },
   {
     path: 'auth',
+    canActivate: [() => environment.demoMode ? inject(Router).parseUrl('/home') : true],
     loadChildren: () =>
       import('./modules/auth/auth/auth.module').then((m) => m.AuthModule),
   },
