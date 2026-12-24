@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
 import { GuardServService } from '../../../../../services/guard-serv.service';
 import { Router } from '@angular/router';
 import { NgForm } from '@angular/forms';
@@ -6,15 +6,49 @@ import { AuthService } from '../../../../../services/auth.service';
 import Swal from 'sweetalert2';
 import { CartService } from '../../../../../cart-service.service';
 import { WishlistService } from '../../../../../wishlist.service';
+import { environment } from '../../../../../../environments/environment';
+
+interface GoogleCredentialResponse { credential: string; }
+interface GoogleIdentityServices {
+  accounts: { id: {
+    initialize(options: { client_id: string; callback: (response: GoogleCredentialResponse) => void }): void;
+    renderButton(element: HTMLElement, options: { theme: string; size: string; text: string; width: number }): void;
+  } };
+}
+declare global { interface Window { google?: GoogleIdentityServices; } }
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss'
 })
-export class LoginComponent {
+export class LoginComponent implements AfterViewInit {
+@ViewChild('googleButton') googleButton?: ElementRef<HTMLElement>;
+googleLoginUnavailable = false;
 constructor(private guardServ:GuardServService,
   private router :Router, private auth: AuthService, private cart: CartService, private wishlist: WishlistService
 ){}
+ngAfterViewInit(): void {
+  if (!environment.googleClientId) { this.googleLoginUnavailable = true; return; }
+  this.loadGoogleIdentity().then(() => {
+    window.google?.accounts.id.initialize({ client_id: environment.googleClientId, callback: response => this.completeGoogleLogin(response.credential) });
+    if (this.googleButton) window.google?.accounts.id.renderButton(this.googleButton.nativeElement, { theme: 'outline', size: 'large', text: 'signin_with', width: 320 });
+  }).catch(() => { this.googleLoginUnavailable = true; });
+}
+private loadGoogleIdentity(): Promise<void> {
+  if (window.google?.accounts.id) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const existing = document.querySelector<HTMLScriptElement>('script[data-google-identity]');
+    if (existing) { existing.addEventListener('load', () => resolve(), { once: true }); existing.addEventListener('error', () => reject(), { once: true }); return; }
+    const script = document.createElement('script'); script.src = 'https://accounts.google.com/gsi/client'; script.async = true; script.defer = true; script.dataset['googleIdentity'] = 'true';
+    script.onload = () => resolve(); script.onerror = () => reject(); document.head.appendChild(script);
+  });
+}
+private completeGoogleLogin(idToken: string): void {
+  this.auth.loginWithGoogle(idToken).subscribe({
+    next: () => { this.guardServ.isloggedin = true; this.cart.refresh(); this.wishlist.refresh(); this.router.navigate(['/home']); },
+    error: err => Swal.fire('Google sign-in failed', err.error?.detail || err.error?.title || 'Please try again.', 'error')
+  });
+}
 submit(form: NgForm){
   if (form.invalid) return;
   this.auth.login(form.value.email, form.value.password).subscribe({

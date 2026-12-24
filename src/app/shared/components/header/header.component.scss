@@ -3,6 +3,37 @@
   width: 100%;
   transition: all .4s ease;
 }
+.auth-header {
+  border-bottom: 1px solid #e8e8e8;
+  background: #fff;
+}
+.auth-header-content {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.auth-brand {
+  color: #111;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -.04em;
+  text-decoration: none;
+}
+.auth-action {
+  color: #db4444;
+  font-size: .95rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: .6rem 1rem;
+  border: 1px solid #db4444;
+  border-radius: 6px;
+  transition: background-color .2s ease, color .2s ease;
+}
+.auth-action:hover {
+  color: #fff;
+  background: #db4444;
+}
 .sticky{
   height: 80px;
   position: fixed;

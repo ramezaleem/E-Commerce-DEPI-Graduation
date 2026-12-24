@@ -1,4 +1,11 @@
-<header>
+<header class="auth-header" *ngIf="isAuthPage">
+  <div class="auth-header-content container">
+    <a class="auth-brand" routerLink="/home" aria-label="Exclusive home">Exclusive</a>
+    <a class="auth-action" [routerLink]="authActionRoute">{{ authActionText }}</a>
+  </div>
+</header>
+
+<header *ngIf="!isAuthPage">
   <div class="head-of-header">
     <div class="container d-flex justify-content-between align-items-center">
       <div class="mid-text">

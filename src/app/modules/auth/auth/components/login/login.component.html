@@ -38,6 +38,11 @@
         </div>
 
       </form>
+      <div class="mt-4 d-flex flex-column align-items-center gap-2">
+        <div class="text-secondary">or continue with Google</div>
+        <div #googleButton></div>
+        <small *ngIf="googleLoginUnavailable" class="text-secondary text-center">Google sign-in needs a Google Web Client ID configured for this app and the API.</small>
+      </div>
     </div>
   </div>
 </div>

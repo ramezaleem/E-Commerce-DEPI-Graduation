@@ -10,6 +10,18 @@ import { AuthService } from '../../../services/auth.service';
   styleUrl: './header.component.scss',
 })
 export class HeaderComponent implements OnInit {
+  get isAuthPage(): boolean {
+    return this.router.url.startsWith('/auth');
+  }
+
+  get authActionText(): string {
+    return this.router.url.startsWith('/auth/login') ? 'Create account' : 'Sign in';
+  }
+
+  get authActionRoute(): string {
+    return this.router.url.startsWith('/auth/login') ? '/auth/SignUp' : '/auth/login';
+  }
+
   showBadge: boolean = false;
   productAmountCount: number = 0;
   wishlistCount: number = 0;
