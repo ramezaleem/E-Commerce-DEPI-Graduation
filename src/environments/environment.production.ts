@@ -1,7 +1,6 @@
 export const environment = {
   production: true,
-  demoMode: true,
-  // Set this to the HTTPS Monster API URL before publishing the Vercel build.
+  demoMode: false,
   apiBaseUrl: 'https://ecommerce-api-demo.runasp.net/api',
-  googleClientId: '',
+  googleClientId: '388449377851-l728lec71450tkmmthr9efa5rq536pt8.apps.googleusercontent.com',
 };
