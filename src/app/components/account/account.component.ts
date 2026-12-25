@@ -68,13 +68,20 @@ export class AccountComponent implements OnInit {
   }
 
   saveChanges() {
-    this.profileService.updateProfile(this.userProfile);
-    Swal.fire({
-      icon: 'success',
-      title: 'Success!',
-      text: 'Profile updated successfully!',
-      timer: 2000,
-      showConfirmButton: false
+    const firstName = (this.userProfile.firstName || '').trim();
+    const lastName = (this.userProfile.lastName || '').trim();
+    if (!firstName) {
+      Swal.fire('Missing details', 'First name is required.', 'warning');
+      return;
+    }
+    const saved = this.profileService.getProfile();
+    if (firstName === saved.firstName && lastName === saved.lastName) {
+      Swal.fire('No changes', 'There is nothing new to save.', 'info');
+      return;
+    }
+    this.profileService.updateProfile({ ...this.userProfile, firstName, lastName }).subscribe({
+      next: () => Swal.fire({ icon: 'success', title: 'Success!', text: 'Profile updated successfully!', timer: 2000, showConfirmButton: false }),
+      error: () => Swal.fire('Could not save', 'Your profile was not updated. Please try again.', 'error')
     });
   }
 

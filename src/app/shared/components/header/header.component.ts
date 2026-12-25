@@ -1,5 +1,5 @@
 import { Component, HostListener, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { NavigationEnd, Router } from '@angular/router';
 import { CartService } from '../../../cart-service.service';
 import { WishlistService } from '../../../wishlist.service';
 import { AuthService } from '../../../services/auth.service';
@@ -40,6 +40,13 @@ export class HeaderComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    // close the mobile menu once a link inside it has navigated
+    this.router.events.subscribe((event) => {
+      if (event instanceof NavigationEnd) {
+        document.querySelector<HTMLElement>('#offcanvasWithBothOptions.show .btn-close')?.click();
+      }
+    });
+
     this.cartService.cartItems$.subscribe((items) => {
       this.productAmountCount = items.reduce((count, item) => count + item.quantity, 0);
       this.showBadge = this.productAmountCount > 0;

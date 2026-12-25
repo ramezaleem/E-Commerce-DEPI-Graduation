@@ -1,3 +1,4 @@
+<ng-container *ngIf="products.length">
 <h2 class="sub-title">Our Products</h2>
 <div class="timer-container">
   <div class="header">
@@ -9,7 +10,7 @@
   </div>
 </div>
 <div class="product-carousel">
-  <div id="productCarousel" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel slide" data-bs-ride="carousel">
     <div class="carousel-inner">
       <owl-carousel-o [options]="customOptions" #owlFlash>
         <ng-container *ngFor="let product of products">
@@ -25,3 +26,4 @@
 <div class="view-all-products">
   <button class="lg-view-all" (click)="showProducts()">View All Products</button>
 </div>
+</ng-container>

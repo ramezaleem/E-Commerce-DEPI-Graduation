@@ -19,7 +19,7 @@
       >
         <select
           class="form-select form-select-sm"
-          aria-label="Small select example"
+          name="language" aria-label="Language"
         >
           <option value="en" selected>English</option>
           <option value="ar">العربية</option>
@@ -35,6 +35,17 @@
         <a class="navbar-brand fw-bold fs-3" routerLink="/home"
           >Exclusive</a
         >
+
+        <div class="d-flex d-lg-none align-items-center gap-4 ms-auto me-4">
+          <a class="position-relative text-dark" routerLink="/wishlist" aria-label="Wishlist">
+            <i class="fa-regular fa-heart fs-5"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" *ngIf="showWishlistBadge">{{wishlistCount}}</span>
+          </a>
+          <a class="position-relative text-danger" routerLink="/Cart" aria-label="Cart">
+            <i class="fa-solid fa-cart-shopping fs-5"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" *ngIf="showBadge">{{productAmountCount}}</span>
+          </a>
+        </div>
 
         <div
           class="fa-solid fa-bars fs-2 d-lg-none"
@@ -83,7 +94,7 @@
                         My Cancellations</a
                       >
                     </div>
-                    <div class="links">
+                    <div class="links" *ngIf="!demoMode">
                       <a
                         class="w-100 d-flex justify-content-between align-items-center gap-5"
                         (click)="logout()"
@@ -220,7 +231,7 @@
                         My Returns</a
                       >
                     </div>
-                    <div class="links">
+                    <div class="links" *ngIf="!demoMode">
                       <a
                         class="w-100 d-flex justify-content-between align-items-center gap-5"
                         (click)="logout()"

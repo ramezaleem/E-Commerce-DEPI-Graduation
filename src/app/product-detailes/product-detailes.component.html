@@ -14,12 +14,16 @@
         <ng-container *ngFor="let star of getStars(rating)">
           <i class="fas fa-star" [class.filled]="star === true"></i>
         </ng-container>
-        <span class="mx-2 text-secondary ">({{ numberOfRatings }} Review) | <span class=" text-info"> in Stock</span></span>
+        <span class="mx-2 text-secondary ">({{ numberOfRatings }} Review) | <span [class.text-info]="stock > 0" [class.text-danger]="stock <= 0">{{ stock > 0 ? 'in Stock' : 'Out of Stock' }}</span></span>
       </div>
       <p class="fs-5  fw-bold">{{price | currency}} </p>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Porro dolore inventore error praesentium, asperiores nisi reiciendis corporis ipsam labore laborum eos amet!</p>
+    <p>{{ description }}</p>
     <hr>
-  <button class="btn btn-danger " [routerLink]="['/home']"> return to home</button>
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <input type="number" class="form-control quantity" name="quantity" aria-label="Quantity" min="1" [max]="stock" step="1" [(ngModel)]="quantity">
+      <button type="button" class="btn btn-danger" (click)="addToCart()" [disabled]="stock <= 0">Add To Cart</button>
+    </div>
+  <button class="btn btn-outline-secondary" [routerLink]="['/home']"> return to home</button>
 
     <!-- <button class="bg-success">{{category}} </button> -->
     </div>

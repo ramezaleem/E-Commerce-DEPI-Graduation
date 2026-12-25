@@ -32,12 +32,14 @@ export class CartComponent implements OnInit, OnDestroy {
     this.totalPrice = this.cartService.getTotalPrice();
   }
 
-  detectChange(product: any) {
-    if (!Number.isInteger(product.quantity) || product.quantity < 1) {
-      product.quantity = 1;
+  detectChange(product: any, input: HTMLInputElement) {
+    let quantity = Number(input.value);
+    if (!Number.isInteger(quantity) || quantity < 1) {
+      quantity = 1;
       Swal.fire('Invalid quantity', 'Quantity must be a whole number, 1 or more.', 'warning');
     }
-    this.cartService.updateQuantity(product.item.id, product.item.category, product.quantity);
+    const accepted = this.cartService.updateQuantity(product.item.id, product.item.category, quantity);
+    input.value = String(accepted ? quantity : product.quantity);
     this.calculateTotal();
   }
 

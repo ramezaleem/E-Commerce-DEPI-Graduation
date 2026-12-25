@@ -16,11 +16,18 @@ overflow: hidden;
 .detailes{
 width: 40%;
 }
+.quantity{
+width: 90px;
+}
 
 .rating {
   display: flex;
   align-items: center;
   font-size: 14px;
+
+  i:not(.filled) {
+    color: #d0d0d0;
+  }
 
   i.filled {
     color: goldenrod;

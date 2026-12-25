@@ -16,7 +16,7 @@ export class AllProductsService {
   loadProducts(search = ''): void {
     this.api.get<ProductPage>('/products', { page: 1, pageSize: 100, sortBy: 'name', ...(search ? { search } : {}) }).subscribe({
       next: page => {
-        const products = page.items.map(p => ({ id: p.id as unknown as number, slug: p.slug, description: p.description, name: p.name, image: productImage(p), discount: '', price: p.price, originalPrice: null, rating: 0, numberOfRatings: 0, category: p.categoryName } as IallProducts & { slug: string; description?: string }));
+        const products = page.items.map(p => ({ id: p.id as unknown as number, slug: p.slug, description: p.description, name: p.name, image: productImage(p), discount: '', price: p.price, originalPrice: null, rating: 0, numberOfRatings: 0, category: p.categoryName, stock: p.stockQuantity } as IallProducts & { slug: string; description?: string; stock: number }));
         this.subject.value.splice(0, this.subject.value.length, ...products);
         this.subject.next(this.subject.value);
         this.categoryLists.forEach((list, key) => list.splice(0, list.length, ...this.filter(products, key)));
@@ -31,8 +31,12 @@ export class AllProductsService {
     return this.categoryLists.get(key)!;
   }
   private filter(products: IallProducts[], key: string): IallProducts[] {
-    const aliases: Record<string, string[]> = { 'electronics': ['electronic'], 'men’s fashion': ['men', 'fashion'], 'woman’s fashion': ['women', 'woman', 'fashion'], 'baby’s & toys': ['baby', 'toy'], 'sports & outdoor': ['sport', 'outdoor'], 'groceries & pets': ['grocer', 'pet'], 'home & lifestyle': ['home', 'life'], 'health & beauty': ['health', 'beauty'], 'medicine': ['medic'] };
-    const terms = aliases[key] || [key];
-    return products.filter(p => terms.some(term => p.category?.toLowerCase().includes(term)));
+    const wanted = this.categoryKey(key);
+    return products.filter(p => this.categoryKey(p.category ?? '') === wanted);
+  }
+  // Exact category match that ignores word order and punctuation ("Beauty & Health" = "Health & Beauty").
+  private categoryKey(name: string): string {
+    const words = name.toLowerCase().replace(/['’]/g, '').replace(/\bwoman/g, 'women').match(/[a-z]+/g) ?? [];
+    return words.sort().join(' ');
   }
 }

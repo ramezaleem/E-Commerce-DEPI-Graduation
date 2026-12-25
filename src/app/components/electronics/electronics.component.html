@@ -11,6 +11,7 @@
             </div>
           </ng-container>
         </div>
+  <p *ngIf="!allProducts.length" class="text-muted text-center py-5">No products in this category yet. <a routerLink="/allProducts">Browse all products</a></p>
   <button *ngIf="showButton" (click)="scrollToTop()" class="scroll-to-top">
     ↑
   </button>

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Observable, of, tap } from 'rxjs';
 import { ApiService } from './api.service';
 import { readLocal, writeLocal } from './local-store';
 import { environment } from '../../environments/environment';
@@ -24,7 +24,11 @@ export class ProfileService {
     this.api.get<ApiAddress[]>('/addresses').subscribe({ next: addresses => this.profile.next({ ...this.profile.value, addresses: addresses.map(a => ({ id: a.id, type: 'Address', address: a.addressLine1, phone: a.phoneNumber, recipientName: a.recipientName, city: a.city, postalCode: a.postalCode, countryCode: a.countryCode })) }), error: e => console.error('Could not load addresses', e) });
     this.api.get<ApiPayment[]>('/payment-methods').subscribe({ next: methods => this.profile.next({ ...this.profile.value, paymentOptions: methods.map(p => ({ id: p.id, type: p.brand, cardNumber: `•••• •••• •••• ${p.last4}`, expiry: `${String(p.expiryMonth).padStart(2, '0')}/${p.expiryYear}` })) }), error: e => console.error('Could not load payment methods', e) });
   }
-  updateProfile(p: UserProfile): void { if (environment.demoMode) { this.saveDemo(p); return; } this.api.put<ApiProfile>('/profile', { displayName: `${p.firstName} ${p.lastName}`.trim(), phoneNumber: p.phoneNumber || null }).subscribe({ next: result => this.profile.next({ ...p, email: result.email }), error: e => console.error('Could not update profile', e) }); }
+  updateProfile(p: UserProfile): Observable<unknown> {
+    if (environment.demoMode) { this.saveDemo(p); return of(null); }
+    return this.api.put<ApiProfile>('/profile', { displayName: `${p.firstName} ${p.lastName}`.trim(), phoneNumber: p.phoneNumber || null })
+      .pipe(tap(result => this.profile.next({ ...p, email: result.email })));
+  }
   getProfile(): UserProfile { return this.profile.value; }
   addAddress(a: Address): void { if (environment.demoMode) { this.saveDemo({ addresses: [...(this.profile.value.addresses || []), a] }); return; } this.api.post<ApiAddress>('/addresses', { recipientName: a.recipientName || this.profile.value.firstName, phoneNumber: a.phone, addressLine1: a.address, city: a.city || '', postalCode: a.postalCode || '', countryCode: a.countryCode || 'EG' }).subscribe({ next: () => this.refresh(), error: e => console.error('Could not create address', e) }); }
   removeAddress(id: string | number): void { if (environment.demoMode) { this.saveDemo({ addresses: (this.profile.value.addresses || []).filter(x => x.id !== id) }); return; } this.api.delete<void>(`/addresses/${id}`).subscribe({ next: () => this.refresh(), error: e => console.error('Could not delete address', e) }); }
