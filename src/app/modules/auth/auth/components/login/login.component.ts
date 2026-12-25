@@ -22,6 +22,7 @@ declare global { interface Window { google?: GoogleIdentityServices; } }
   styleUrl: './login.component.scss'
 })
 export class LoginComponent implements AfterViewInit {
+  submitting = false;
 @ViewChild('googleButton') googleButton?: ElementRef<HTMLElement>;
 googleLoginUnavailable = false;
 constructor(private guardServ:GuardServService,
@@ -50,10 +51,12 @@ private completeGoogleLogin(idToken: string): void {
   });
 }
 submit(form: NgForm){
-  if (form.invalid) return;
+  if (this.submitting) return;
+  if (form.invalid) { form.control.markAllAsTouched(); return; }
+  this.submitting = true;
   this.auth.login(form.value.email, form.value.password).subscribe({
-    next: () => { this.guardServ.isloggedin = true; this.cart.refresh(); this.wishlist.refresh(); this.router.navigate(['/home']); },
-    error: err => Swal.fire('Login failed', err.error?.detail || err.error?.title || 'Check your email and password.', 'error')
+    next: () => { this.submitting = false; this.guardServ.isloggedin = true; this.cart.refresh(); this.wishlist.refresh(); this.router.navigate(['/home']); },
+    error: err => { this.submitting = false; Swal.fire('Login failed', err.error?.detail || err.error?.title || 'Check your email and password.', 'error'); }
   });
 }
   password: string = '';

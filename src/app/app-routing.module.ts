@@ -24,6 +24,13 @@ import { CartComponent } from './cart/cart.component';
 import { WishlistComponent } from './wishlist/wishlist.component';
 import { AccountComponent } from './components/account/account.component';
 import { environment } from '../environments/environment';
+import Swal from 'sweetalert2';
+
+function demoAuthGuard() {
+  if (!environment.demoMode) return true;
+  Swal.fire('غير متاح في نسخة العرض', 'تسجيل الدخول وإنشاء الحساب غير مفعّلين في النسخة التجريبية.', 'info');
+  return inject(Router).parseUrl('/home');
+}
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -37,7 +44,7 @@ const routes: Routes = [
   },
   {
     path: 'auth',
-    canActivate: [() => environment.demoMode ? inject(Router).parseUrl('/home') : true],
+    canActivate: [demoAuthGuard],
     loadChildren: () =>
       import('./modules/auth/auth/auth.module').then((m) => m.AuthModule),
   },
@@ -52,6 +59,7 @@ const routes: Routes = [
   { path: 'HealthBeauty', component: HealthBeautyComponent },
   { path: 'detailes/:category/:id/:name/:image/:price/:rating/:numberOfRatings', component: ProductDetailesComponent },
   { path: 'Cart', component: CartComponent },
+  { path: 'cart', redirectTo: 'Cart' },
   { path: 'wishlist', component: WishlistComponent, canActivate: [authGuard] },
   { path: 'account', component: AccountComponent, canActivate: [authGuard] },
   { path: 'product/:slug', component: ProductDetailesComponent },

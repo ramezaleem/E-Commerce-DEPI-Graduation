@@ -1,6 +1,7 @@
 import { Component, HostListener } from '@angular/core';
 import { ApiService } from '../../../../services/api.service';
 import Swal from 'sweetalert2';
+import { NgForm } from '@angular/forms';
 
 @Component({
   selector: 'app-contact',
@@ -10,7 +11,16 @@ import Swal from 'sweetalert2';
 export class ContactComponent {
   contact = { name: '', email: '', subject: '', message: '' };
   constructor(private api: ApiService) {}
-  submit(): void { this.api.post('/contact', this.contact).subscribe({ next: () => { Swal.fire('Sent', 'Your message was submitted.', 'success'); this.contact = { name: '', email: '', subject: '', message: '' }; }, error: e => Swal.fire('Could not send', e.status === 429 ? 'Please wait a moment and try again.' : 'Please try again later.', 'error') }); }
+  sending = false;
+  submit(form: NgForm): void {
+    if (this.sending) return;
+    if (form.invalid) { form.control.markAllAsTouched(); return; }
+    this.sending = true;
+    this.api.post('/contact', this.contact).subscribe({
+      next: () => { this.sending = false; Swal.fire('Sent', 'Your message was submitted.', 'success'); form.resetForm({ name: '', email: '', subject: '', message: '' }); },
+      error: e => { this.sending = false; Swal.fire('Could not send', e.status === 429 ? 'Please wait a moment and try again.' : 'Please try again later.', 'error'); }
+    });
+  }
   showButton = false;
 
   @HostListener('window:scroll', [])

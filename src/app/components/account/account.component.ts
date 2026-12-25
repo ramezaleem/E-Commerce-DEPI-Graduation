@@ -102,7 +102,12 @@ export class AccountComponent implements OnInit {
   }
 
   saveAddress() {
-    if (this.newAddress.address && this.newAddress.phone && this.newAddress.city && this.newAddress.postalCode) {
+    const required = [this.newAddress.address, this.newAddress.phone, this.newAddress.city, this.newAddress.postalCode];
+    if (required.some(value => !String(value ?? '').trim())) {
+      Swal.fire('Missing details', 'Full address, phone number, city and postal code are required.', 'warning');
+    } else if (!/^\+?[0-9 ]{8,15}$/.test(this.newAddress.phone.trim())) {
+      Swal.fire('Invalid phone number', 'Use 8 to 15 digits, for example +201234567890.', 'warning');
+    } else {
       if (this.isAddressEdit) {
         this.profileService.updateAddress(this.newAddress as any);
       } else {

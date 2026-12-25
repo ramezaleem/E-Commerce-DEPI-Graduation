@@ -32,7 +32,7 @@
   <div class="nav-container border-bottom p-2">
     <nav class="navbar navbar-expand-lg " [class.sticky]="isSticky">
       <div class="container">
-        <a class="navbar-brand fw-bold fs-3" routerLink="['/home']"
+        <a class="navbar-brand fw-bold fs-3" routerLink="/home"
           >Exclusive</a
         >
 
@@ -52,7 +52,7 @@
         >
           <div class="offcanvas-header">
             <h5 class="offcanvas-title" id="offcanvasWithBothOptionsLabel">
-              <a class="navbar-brand fw-bold" routerLink="['/home']" >
+              <a class="navbar-brand fw-bold" routerLink="/home" >
                 <div class="dropdown">
                   <i class="fa-regular fa-circle-user fs-2"></i>
                   <div class="dropdown-content">
@@ -76,20 +76,11 @@
                     </div>
                     <div class="links">
                       <a
-                        href="#"
+                        routerLink="/account" [queryParams]="{ tab: 'cancellations' }"
                         class="w-100 d-flex justify-content-between align-items-center gap-5"
                       >
                         <i class="fa-regular fa-circle-xmark fs-4"></i>
                         My Cancellations</a
-                      >
-                    </div>
-                    <div class="links">
-                      <a
-                        href="#"
-                        class="w-100 d-flex justify-content-between align-items-center gap-5"
-                      >
-                        <i class="fa-regular fa-user fs-4"></i>
-                        My Reviews</a
                       >
                     </div>
                     <div class="links">

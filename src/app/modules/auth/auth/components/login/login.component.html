@@ -33,8 +33,7 @@
             Must contain at least one  number and one uppercase and lowercase letter, and at least 8 or more</small>
         </div>
         <div class="mt-5 d-flex justify-content-between align-items-center  ">
-          <button type="submit" class="btn btn-danger"  [disabled]="form.invalid" > Log In</button>
-          <a routerLink="/forgetPassword" class="text-danger fp-link" >Forget Password?</a>
+          <button type="submit" class="btn btn-danger"  [disabled]="submitting" > Log In</button>
         </div>
 
       </form>

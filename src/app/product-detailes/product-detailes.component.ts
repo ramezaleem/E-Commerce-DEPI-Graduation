@@ -1,8 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { IallProducts } from '../interfaces/interface-all-product';
-import { AllProductsService } from '../services/all-products.service';
 import { ApiService } from '../services/api.service';
+import { productImage } from '../services/product-images';
 
 @Component({
   selector: 'app-product-detailes',
@@ -19,7 +18,6 @@ export class ProductDetailesComponent implements OnInit{
       return false;
     });
   }
-  products : IallProducts[]=[];
   id!:number;
   name!:string;
   image!:string;
@@ -32,17 +30,13 @@ export class ProductDetailesComponent implements OnInit{
   private slug = '';
 
   constructor(private route: ActivatedRoute,
-    private productsServ:AllProductsService, private api: ApiService
-  ) {
-    this.products = this.productsServ.getproducts(this.category!)
-    console.log(this.products);
-    console.log(this.route);
-  }
+    private api: ApiService
+  ) {}
   ngOnInit(): void {
     this.route.params.subscribe((item : any)=>{
       this.slug = item['slug'] || item['id'];
       this.api.get<any>(`/products/${this.slug}`).subscribe({ next: product => {
-        this.id = product.id; this.name = product.name; this.image = 'assets/images/hero.jpg';
+        this.id = product.id; this.name = product.name; this.image = productImage(product);
         this.discount = ''; this.price = product.price; this.originalPrice = null;
         this.rating = 0; this.numberOfRatings = 0; this.category = product.categoryName;
       }, error: error => console.error('Could not load product details', error) });

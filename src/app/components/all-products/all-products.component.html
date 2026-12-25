@@ -33,7 +33,7 @@
     <div class="row g-4 justify-content-center" *ngIf="filteredProducts.length > 0; else noProducts">
       <div class="col-lg-3 col-md-4 col-sm-6 d-flex" *ngFor="let product of filteredProducts">
         <div class="product-wrapper w-100 d-flex flex-column gap-2">
-          <app-product-card [product]="product" [showOverlay]="true" (item)="getproduct($event)" class="h-100"></app-product-card>
+          <app-product-card [product]="product" [showOverlay]="true" class="h-100"></app-product-card>
           <span class="badge bg-success py-2">Category: {{product.category}}</span>
         </div>
       </div>

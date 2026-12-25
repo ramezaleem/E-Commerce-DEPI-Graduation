@@ -46,21 +46,22 @@
     <!-- col-4 -->
 
     <div class="col-lg-8 col-md-12 col-sm-12">
-      <form class="send border p-3 d-flex flex-column justify-content-between" (ngSubmit)="submit()">
+      <form class="send border p-3 d-flex flex-column justify-content-between" #form="ngForm" (ngSubmit)="submit(form)" novalidate>
         <div class="line_one d-flex gap-2 inputs">
-          <input class="form-control" name="name" [(ngModel)]="contact.name" required type="text" placeholder="Your Name *" />
-          <input class="form-control" name="email" [(ngModel)]="contact.email" required type="email" placeholder="Your Email *" />
-          <input class="form-control" name="subject" [(ngModel)]="contact.subject" required type="text" placeholder="Subject *" />
+          <input class="form-control" name="name" [(ngModel)]="contact.name" #name="ngModel" required pattern=".*\S[\s\S]*" [class.is-invalid]="name.invalid && name.touched" type="text" placeholder="Your Name *" />
+          <input class="form-control" name="email" [(ngModel)]="contact.email" #email="ngModel" required email pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}" [class.is-invalid]="email.invalid && email.touched" type="email" placeholder="Your Email *" />
+          <input class="form-control" name="subject" [(ngModel)]="contact.subject" #subject="ngModel" required pattern=".*\S[\s\S]*" [class.is-invalid]="subject.invalid && subject.touched" type="text" placeholder="Subject *" />
         </div>
         <!-- line_one -->
         <br />
         <div class="line_two">
-          <textarea class="form-control" name="message" [(ngModel)]="contact.message" required placeholder="Your Message"></textarea>
+          <textarea class="form-control" name="message" [(ngModel)]="contact.message" #message="ngModel" required pattern=".*\S[\s\S]*" [class.is-invalid]="message.invalid && message.touched" placeholder="Your Message"></textarea>
           <br />
         </div>
         <!-- line_two -->
+        <small class="text-danger mb-2" *ngIf="form.submitted && form.invalid">Please fill in every field with a valid email address.</small>
         <div class="line_three ml-auto">
-          <button type="submit" class="btn btn-send">Send Message</button>
+          <button type="submit" class="btn btn-send" [disabled]="sending">Send Message</button>
         </div>
         <!-- line_three -->
         <br />

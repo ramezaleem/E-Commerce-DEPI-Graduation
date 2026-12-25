@@ -43,14 +43,11 @@
             Must contain at least one  number and one uppercase and lowercase letter, and at least 8 or more</small>
         </div>
         <div class="mt-5 ">
-          <button type="submit" class="btn btn-danger w-100  mb-4" [disabled]="form.invalid"  > Create Account</button>
-          <a href="https://www.gmail.com">
-            <button type="submit"
-              class=" btn btn-light  d-flex justify-content-center align-items-center gap-3  w-100 " type="button">
+          <button type="submit" class="btn btn-danger w-100  mb-4" [disabled]="submitting"  > Create Account</button>
+          <a routerLink="/auth/login" class=" btn btn-light  d-flex justify-content-center align-items-center gap-3  w-100 ">
               <img src="assets/images/Icon-Google.png" alt="googleIcon">
               Sign up with Google
-            </button>
-          </a>
+            </a>
         </div>
         <div class="mt-4 text-center d-flex justify-content-center align-items-center gap-3 ">
           Already have account? <a class="login-link" routerLink="/auth/login">Log in</a>

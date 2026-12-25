@@ -9,7 +9,6 @@ import { OwlOptions } from 'ngx-owl-carousel-o';
 import { AllProductsService } from '../../../../services/all-products.service';
 import { IallProducts } from '../../../../interfaces/interface-all-product';
 import { Router } from '@angular/router';
-import { CartService } from '../../../../cart-service.service';
 
 @Component({
   selector: 'app-home-flash-sales',
@@ -50,8 +49,7 @@ export class HomeFlashSalesComponent implements OnInit, OnDestroy {
 
   constructor(
     private newFlashServ: AllProductsService,
-    private router: Router,
-    private cartService: CartService
+    private router: Router
   ) {}
 
   ngOnInit() {
@@ -90,9 +88,5 @@ export class HomeFlashSalesComponent implements OnInit, OnDestroy {
 
   onNavigate(direction: string) {
     this.navigateCarousel.emit(direction);
-  }
-
-  getProduct(event: any) {
-    this.cartService.addToCart(event.item, event.quantity);
   }
 }

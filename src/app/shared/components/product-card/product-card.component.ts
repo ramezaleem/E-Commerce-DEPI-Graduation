@@ -2,11 +2,10 @@ import {
   Component,
   OnInit,
   Input,
-  EventEmitter,
-  Output,
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { WishlistService } from '../../../wishlist.service';
+import { CartService } from '../../../cart-service.service';
 
 @Component({
   selector: 'app-product-card',
@@ -14,11 +13,10 @@ import { WishlistService } from '../../../wishlist.service';
   styleUrls: ['./product-card.component.scss'],
 })
 export class ProductCardComponent implements OnInit {
-  constructor(private router: Router, private wishlistService: WishlistService) {}
+  constructor(private router: Router, private wishlistService: WishlistService, private cartService: CartService) {}
   
   @Input() product: any;
   @Input() showOverlay: boolean = false;
-  @Output() item = new EventEmitter();
   
   quantity: number = 1;
   showBtn: boolean = false;
@@ -32,10 +30,8 @@ export class ProductCardComponent implements OnInit {
   }
 
   add() {
-    this.item.emit({
-      item: this.product,
-      quantity: this.quantity
-    });
+    this.cartService.addToCart(this.product, this.quantity);
+    this.quantity = 1;
   }
 
   ngOnInit(): void {}

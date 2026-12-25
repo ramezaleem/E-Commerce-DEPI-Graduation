@@ -10,6 +10,7 @@ import Swal from 'sweetalert2';
   styleUrl: './sign-up.component.scss'
 })
 export class SignUpComponent {
+  submitting = false;
 
   constructor(private router : Router, private auth: AuthService){}
   register(form:NgForm){
@@ -22,10 +23,12 @@ export class SignUpComponent {
   }
   submit(form?: NgForm){
     const data = form?.value;
-    if (!data) return;
+    if (!form || !data || this.submitting) return;
+    if (form.invalid) { form.control.markAllAsTouched(); return; }
+    this.submitting = true;
     this.auth.register(data.email, data.password, data.password).subscribe({
-      next: () => { Swal.fire('Account created', 'Check your email to verify your account, then sign in.', 'success'); this.router.navigate(['/auth/login']); },
-      error: err => Swal.fire('Registration failed', err.error?.detail || err.error?.title || 'Please review the entered information.', 'error')
+      next: () => { this.submitting = false; Swal.fire('Account created', 'Check your email to verify your account, then sign in.', 'success'); this.router.navigate(['/auth/login']); },
+      error: err => { this.submitting = false; Swal.fire('Registration failed', err.error?.detail || err.error?.title || 'Please review the entered information.', 'error'); }
     });
   }
   // name:string = '';

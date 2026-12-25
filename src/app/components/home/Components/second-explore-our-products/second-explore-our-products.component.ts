@@ -3,7 +3,6 @@ import { OwlOptions } from 'ngx-owl-carousel-o';
 import { AllProductsService } from '../../../../services/all-products.service';
 import { Router } from '@angular/router';
 import { IallProducts } from '../../../../interfaces/interface-all-product';
-import { CartService } from '../../../../cart-service.service';
 
 @Component({
   selector: 'app-second-explore-our-products',
@@ -34,17 +33,12 @@ export class SecondExploreOurProductsComponent {
 
   constructor(
     private allServ: AllProductsService,
-    private router: Router,
-    private cartService: CartService
+    private router: Router
   ) {}
 
   products = this.allServ.getproducts('Baby’s & Toys');
 
   showProducts() {
     this.router.navigate(['/BabysToys']);
-  }
-
-  getproduct(event: any) {
-    this.cartService.addToCart(event.item, event.quantity);
   }
 }

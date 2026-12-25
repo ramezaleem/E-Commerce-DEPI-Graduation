@@ -1,7 +1,6 @@
 import { Component, HostListener, Input, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { AllProductsService } from '../../services/all-products.service';
-import { CartService } from '../../cart-service.service';
 
 @Component({
   selector: 'app-all-products',
@@ -24,8 +23,7 @@ export class AllProductsComponent implements OnInit, OnDestroy {
   seconds: number = 0;
 
   constructor(
-    private prdServ: AllProductsService, 
-    private cartService: CartService,
+    private prdServ: AllProductsService,
     private route: ActivatedRoute
   ) {}
 
@@ -78,10 +76,6 @@ export class AllProductsComponent implements OnInit, OnDestroy {
       this.minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
       this.seconds = Math.floor((distance % (1000 * 60)) / 1000);
     }, 1000);
-  }
-
-  getproduct(event: any): void {
-    this.cartService.addToCart(event.item, event.quantity);
   }
 
   ngOnDestroy(): void {
