@@ -12,6 +12,14 @@ export class AuthService {
   register(email: string, password: string, confirmPassword: string): Observable<unknown> { return this.http.post(`${API_BASE_URL}/auth/register`, { email, password, confirmPassword }); }
   private store(tokens: AuthTokens): void { localStorage.setItem('accessToken', tokens.accessToken); localStorage.setItem('refreshToken', tokens.refreshToken); localStorage.setItem('isloggedin', 'true'); }
   isLoggedIn(): boolean { return !!localStorage.getItem('accessToken'); }
-  logout(): void { const refreshToken = localStorage.getItem('refreshToken'); if (refreshToken) this.http.post(`${API_BASE_URL}/auth/logout`, { refreshToken }).subscribe({ complete: () => this.clear(), error: () => this.clear() }); else this.clear(); }
+  logout(): void {
+    const refreshToken = localStorage.getItem('refreshToken');
+    this.clear();
+    if (refreshToken) {
+      this.http.post<void>(`${API_BASE_URL}/auth/logout`, { refreshToken }).subscribe({
+        error: error => console.error('Could not revoke the refresh token on the API.', error)
+      });
+    }
+  }
   private clear(): void { ['accessToken', 'refreshToken', 'isloggedin'].forEach(key => localStorage.removeItem(key)); }
 }
