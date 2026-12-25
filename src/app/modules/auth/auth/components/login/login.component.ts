@@ -11,7 +11,7 @@ import { environment } from '../../../../../../environments/environment';
 interface GoogleCredentialResponse { credential: string; }
 interface GoogleIdentityServices {
   accounts: { id: {
-    initialize(options: { client_id: string; callback: (response: GoogleCredentialResponse) => void }): void;
+    initialize(options: { client_id: string; callback: (response: GoogleCredentialResponse) => void; use_fedcm_for_button: boolean }): void;
     renderButton(element: HTMLElement, options: { theme: string; size: string; text: string; width: number }): void;
   } };
 }
@@ -31,7 +31,7 @@ constructor(private guardServ:GuardServService,
 ngAfterViewInit(): void {
   if (!environment.googleClientId) { this.googleLoginUnavailable = true; return; }
   this.loadGoogleIdentity().then(() => {
-    window.google?.accounts.id.initialize({ client_id: environment.googleClientId, callback: response => this.completeGoogleLogin(response.credential) });
+    window.google?.accounts.id.initialize({ client_id: environment.googleClientId, callback: response => this.completeGoogleLogin(response.credential), use_fedcm_for_button: true });
     if (this.googleButton) window.google?.accounts.id.renderButton(this.googleButton.nativeElement, { theme: 'outline', size: 'large', text: 'signin_with', width: 320 });
   }).catch(() => { this.googleLoginUnavailable = true; });
 }
