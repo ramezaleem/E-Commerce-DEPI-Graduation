@@ -23,6 +23,10 @@ export class HeaderComponent implements OnInit {
     return this.router.url.startsWith('/auth/login') ? '/auth/SignUp' : '/auth/login';
   }
 
+  get isLoggedIn(): boolean {
+    return this.auth.isLoggedIn();
+  }
+
   showBadge: boolean = false;
   productAmountCount: number = 0;
   wishlistCount: number = 0;

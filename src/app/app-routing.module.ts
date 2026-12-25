@@ -34,13 +34,12 @@ function demoAuthGuard() {
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
-  { path: 'home', component: HomeComponent, canActivate: [authGuard] },
-  { path: 'about', component: AboutComponent, canActivate: [authGuard] },
-  { path: 'Contact', component: ContactComponent, canActivate: [authGuard] },
+  { path: 'home', component: HomeComponent },
+  { path: 'about', component: AboutComponent },
+  { path: 'Contact', component: ContactComponent },
   {
     path: 'allProducts',
     component: AllProductsComponent,
-    canActivate: [authGuard],
   },
   {
     path: 'auth',

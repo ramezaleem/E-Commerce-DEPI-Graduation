@@ -94,7 +94,7 @@
                         My Cancellations</a
                       >
                     </div>
-                    <div class="links" *ngIf="!demoMode">
+                    <div class="links" *ngIf="isLoggedIn">
                       <a
                         class="w-100 d-flex justify-content-between align-items-center gap-5"
                         (click)="logout()"
@@ -231,7 +231,7 @@
                         My Returns</a
                       >
                     </div>
-                    <div class="links" *ngIf="!demoMode">
+                    <div class="links" *ngIf="isLoggedIn">
                       <a
                         class="w-100 d-flex justify-content-between align-items-center gap-5"
                         (click)="logout()"
