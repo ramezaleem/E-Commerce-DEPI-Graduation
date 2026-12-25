@@ -67,7 +67,15 @@
                 <div class="dropdown">
                   <i class="fa-regular fa-circle-user fs-2"></i>
                   <div class="dropdown-content">
-                    <div class="links">
+                    <div class="links" *ngIf="!isLoggedIn">
+                      <a routerLink="/auth/login" class="w-100 d-flex justify-content-between align-items-center gap-5">
+                        <i class="fa-solid fa-arrow-right-to-bracket fs-4"></i>Sign In</a>
+                    </div>
+                    <div class="links" *ngIf="!isLoggedIn">
+                      <a routerLink="/auth/SignUp" class="w-100 d-flex justify-content-between align-items-center gap-5">
+                        <i class="fa-regular fa-user fs-4"></i>Create Account</a>
+                    </div>
+                    <div class="links" *ngIf="isLoggedIn">
                       <a
                         [routerLink]="['/account']"
                         class="w-100 d-flex justify-content-between align-items-center gap-5"
@@ -76,7 +84,7 @@
                         Manage My Account</a
                       >
                     </div>
-                    <div class="links">
+                    <div class="links" *ngIf="isLoggedIn">
                       <a
                         routerLink="/Cart"
                         class="w-100 d-flex justify-content-between align-items-center gap-5"
@@ -85,7 +93,7 @@
                         My Order</a
                       >
                     </div>
-                    <div class="links">
+                    <div class="links" *ngIf="isLoggedIn">
                       <a
                         routerLink="/account" [queryParams]="{ tab: 'cancellations' }"
                         class="w-100 d-flex justify-content-between align-items-center gap-5"
@@ -192,7 +200,15 @@
                     <i class="fa-regular fa-user fs-5"></i>
                   </div>
                   <div class="dropdown-content">
-                    <div class="links">
+                    <div class="links" *ngIf="!isLoggedIn">
+                      <a routerLink="/auth/login" class="w-100 d-flex justify-content-between align-items-center gap-5">
+                        <i class="fa-solid fa-arrow-right-to-bracket fs-4"></i>Sign In</a>
+                    </div>
+                    <div class="links" *ngIf="!isLoggedIn">
+                      <a routerLink="/auth/SignUp" class="w-100 d-flex justify-content-between align-items-center gap-5">
+                        <i class="fa-regular fa-user fs-4"></i>Create Account</a>
+                    </div>
+                    <div class="links" *ngIf="isLoggedIn">
                       <a
                         [routerLink]="['/account']"
                         class="w-100 d-flex justify-content-between align-items-center gap-5"
@@ -201,7 +217,7 @@
                         Manage My Account</a
                       >
                     </div>
-                    <div class="links">
+                    <div class="links" *ngIf="isLoggedIn">
                       <a
                         [routerLink]="['/account']"
                         [queryParams]="{ tab: 'orders' }"
@@ -211,7 +227,7 @@
                         My Order</a
                       >
                     </div>
-                    <div class="links">
+                    <div class="links" *ngIf="isLoggedIn">
                       <a
                         [routerLink]="['/account']"
                         [queryParams]="{ tab: 'cancellations' }"
@@ -221,7 +237,7 @@
                         My Cancellations</a
                       >
                     </div>
-                    <div class="links">
+                    <div class="links" *ngIf="isLoggedIn">
                       <a
                         [routerLink]="['/account']"
                         [queryParams]="{ tab: 'returns' }"
